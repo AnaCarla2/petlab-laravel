@@ -1,1 +1,2 @@
-https://github.com/AnaCarla2/petlab-laravel
+Link a repositorio de github: https://github.com/AnaCarla2/petlab-laravel 
+Link al video: https://youtu.be/O_3q7tk8ApE
