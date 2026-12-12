@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "PetLab API",
+    "description": "Servicio web de autenticación y CRUD de mascotas de PetLab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "01 Registro correcto (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Ana Martinez\",\"email\":\"ana@petlab.com\",\"password\":\"clave12345\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/registro", "host": ["{{base_url}}"], "path": ["api", "registro"] }
+      }
+    },
+    {
+      "name": "02 Login correcto (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"ana@petlab.com\",\"password\":\"clave12345\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] }
+      }
+    },
+    {
+      "name": "03 Login con clave incorrecta (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"ana@petlab.com\",\"password\":\"incorrecta\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] }
+      }
+    },
+    {
+      "name": "04 Registro con correo repetido (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Ana Martinez\",\"email\":\"ana@petlab.com\",\"password\":\"clave12345\"}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/registro", "host": ["{{base_url}}"], "path": ["api", "registro"] }
+      }
+    },
+    {
+      "name": "05 Listar mascotas (200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/mascotas", "host": ["{{base_url}}"], "path": ["api", "mascotas"] }
+      }
+    },
+    {
+      "name": "06 Crear mascota (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"nombre\":\"Firulais\",\"especie\":\"Perro\",\"raza\":\"Criollo\",\"sexo\":\"Macho\",\"fecha_nacimiento\":\"2023-05-10\",\"id_usuario\":1}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/mascotas", "host": ["{{base_url}}"], "path": ["api", "mascotas"] }
+      }
+    },
+    {
+      "name": "07 Consultar una mascota (200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/mascotas/1", "host": ["{{base_url}}"], "path": ["api", "mascotas", "1"] }
+      }
+    },
+    {
+      "name": "08 Actualizar mascota (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"nombre\":\"Firulais Editado\",\"especie\":\"Perro\",\"raza\":\"Criollo\",\"sexo\":\"Macho\",\"fecha_nacimiento\":\"2023-05-10\",\"id_usuario\":1}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/mascotas/1", "host": ["{{base_url}}"], "path": ["api", "mascotas", "1"] }
+      }
+    },
+    {
+      "name": "09 Eliminar mascota (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/mascotas/1", "host": ["{{base_url}}"], "path": ["api", "mascotas", "1"] }
+      }
+    },
+    {
+      "name": "10 Mascota que no existe (404)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/api/mascotas/9999", "host": ["{{base_url}}"], "path": ["api", "mascotas", "9999"] }
+      }
+    },
+    {
+      "name": "11 Crear mascota sin nombre (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"especie\":\"Perro\",\"sexo\":\"Macho\",\"id_usuario\":1}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{base_url}}/api/mascotas", "host": ["{{base_url}}"], "path": ["api", "mascotas"] }
+      }
+    }
+  ]
+}
