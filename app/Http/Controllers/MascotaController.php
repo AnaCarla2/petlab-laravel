@@ -2,75 +2,78 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMascotaRequest;
+use App\Http\Requests\UpdateMascotaRequest;
 use App\Models\Mascota;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
+/**
+ * CRUD del módulo de mascotas con vistas Blade.
+ */
 class MascotaController extends Controller
 {
-    // CONSULTAR: lista todas las mascotas con su dueño
-    public function index()
+    /**
+     * Lista las mascotas con su propietario (consultar).
+     */
+    public function index(): View
     {
         $mascotas = Mascota::with('usuario')->get();
+
         return view('mascotas.index', compact('mascotas'));
     }
 
-    // Muestra el formulario para registrar una mascota
-    public function create()
+    /**
+     * Muestra el formulario para registrar una mascota.
+     */
+    public function create(): View
     {
-        $usuarios = User::all(); // Para elegir el dueño
+        $usuarios = User::all();
+
         return view('mascotas.create', compact('usuarios'));
     }
 
-    // INSERTAR: valida y guarda la nueva mascota
-    public function store(Request $request)
+    /**
+     * Guarda una mascota nueva (insertar).
+     */
+    public function store(StoreMascotaRequest $request): RedirectResponse
     {
-        $datos = $request->validate([
-            'nombre'           => 'required|string|max:50',
-            'especie'          => 'required|string|max:30',
-            'raza'             => 'nullable|string|max:50',
-            'sexo'             => 'required|string|max:20',
-            'fecha_nacimiento' => 'nullable|date',
-            'id_usuario'       => 'required|exists:users,id',
-        ]);
-
-        Mascota::create($datos);
+        Mascota::create($request->validated());
 
         return redirect()->route('mascotas.index')
-                         ->with('exito', 'Mascota registrada correctamente.');
+            ->with('exito', 'Mascota registrada correctamente.');
     }
 
-    // Muestra el formulario con los datos actuales para editar
-    public function edit(Mascota $mascota)
+    /**
+     * Muestra el formulario con los datos actuales de la mascota.
+     */
+    public function edit(Mascota $mascota): View
     {
         $usuarios = User::all();
+
         return view('mascotas.edit', compact('mascota', 'usuarios'));
     }
 
-    // ACTUALIZAR: valida y guarda los cambios
-    public function update(Request $request, Mascota $mascota)
+    /**
+     * Guarda los cambios de una mascota (actualizar).
+     */
+    public function update(UpdateMascotaRequest $request, Mascota $mascota): RedirectResponse
     {
-        $datos = $request->validate([
-            'nombre'           => 'required|string|max:50',
-            'especie'          => 'required|string|max:30',
-            'raza'             => 'nullable|string|max:50',
-            'sexo'             => 'required|string|max:20',
-            'fecha_nacimiento' => 'nullable|date',
-            'id_usuario'       => 'required|exists:users,id',
-        ]);
-
-        $mascota->update($datos);
+        $mascota->update($request->validated());
 
         return redirect()->route('mascotas.index')
-                         ->with('exito', 'Mascota actualizada correctamente.');
+            ->with('exito', 'Mascota actualizada correctamente.');
     }
 
-    // ELIMINAR: borra la mascota
-    public function destroy(Mascota $mascota)
+    /**
+     * Elimina una mascota (eliminar).
+     */
+    public function destroy(Mascota $mascota): RedirectResponse
     {
         $mascota->delete();
 
         return redirect()->route('mascotas.index')
-                         ->with('exito', 'Mascota eliminada correctamente.');
+            ->with('exito', 'Mascota eliminada correctamente.');
     }
 }
