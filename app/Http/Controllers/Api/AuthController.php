@@ -20,15 +20,15 @@ class AuthController extends Controller
     {
         // Valida los datos: el correo actúa como nombre de usuario y no puede repetirse
         $datos = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
         ]);
 
         // La contraseña nunca se guarda en texto plano: se cifra con hash
         $usuario = User::create([
-            'name'     => $datos['name'],
-            'email'    => $datos['email'],
+            'name' => $datos['name'],
+            'email' => $datos['email'],
             'password' => Hash::make($datos['password']),
         ]);
 
@@ -45,7 +45,7 @@ class AuthController extends Controller
     public function login(Request $request): JsonResponse
     {
         $credenciales = $request->validate([
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ]);
 
@@ -66,7 +66,7 @@ class AuthController extends Controller
         return response()->json([
             'mensaje' => 'Autenticación satisfactoria',
             'usuario' => $usuario,
-            'token'   => $token,
+            'token' => $token,
         ], 200);
     }
 
