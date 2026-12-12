@@ -1,58 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PetLab: módulo de gestión de mascotas
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de gestión de citas veterinarias (proyecto formativo del Tecnólogo en Análisis y Desarrollo de Software, SENA). Este repositorio contiene el módulo de **mascotas** y el servicio web de **autenticación**, con una API REST en Laravel y un panel web que la consume.
 
-## About Laravel
+## Tecnologías
+- PHP 8.3 · Laravel 13 · MySQL 8.4
+- Laravel Sanctum (tokens de acceso)
+- HTML5, Bootstrap 5 y JavaScript (panel que consume la API)
+- Git y GitHub
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Estándar de codificación
+PSR-12 de PHP-FIG verificado con Laravel Pint, y las convenciones de Laravel:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Elemento | Convención | Ejemplo |
+|---|---|---|
+| Clases y modelos | PascalCase, singular | `Mascota` |
+| Controladores | PascalCase + Controller | `MascotaApiController` |
+| Tablas | snake_case, plural | `mascotas` |
+| Columnas y claves foráneas | snake_case | `id_usuario` |
+| Métodos y variables | camelCase | `renderMascotas` |
+| Rutas | minúsculas, plural | `/api/mascotas` |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Las clases y los métodos llevan comentarios PHPDoc. Para formatear: `php vendor/bin/pint`.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Instalación
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/AnaCarla2/petlab-laravel.git
+cd petlab-laravel
+composer install
+cp .env.example .env        # en Windows: copy .env.example .env
+php artisan key:generate
 ```
+Crear una base de datos vacía llamada `petlab` en MySQL y configurar en `.env`:
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=petlab
+DB_USERNAME=root
+DB_PASSWORD=
+```
+Luego:
+```bash
+php artisan migrate
+php artisan serve
+```
+También se incluye el script `database/petlab.sql` para importar la base de datos con datos de ejemplo.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Rutas principales
+- Panel web: `http://127.0.0.1:8000/panel-mascotas`
+- CRUD con vistas Blade: `http://127.0.0.1:8000/mascotas`
 
-## Contributing
+## Endpoints de la API
+| Método | URL | Acción | Respuesta |
+|---|---|---|---|
+| POST | /api/registro | Registrar usuario | 201 / 422 |
+| POST | /api/login | Iniciar sesión | 200 / 401 |
+| POST | /api/logout | Cerrar sesión (requiere token) | 200 |
+| GET | /api/mascotas | Listar mascotas | 200 |
+| POST | /api/mascotas | Registrar mascota | 201 / 422 |
+| GET | /api/mascotas/{id} | Consultar una mascota | 200 / 404 |
+| PUT | /api/mascotas/{id} | Actualizar una mascota | 200 / 422 |
+| DELETE | /api/mascotas/{id} | Eliminar una mascota | 204 |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Todas las peticiones deben enviar la cabecera `Accept: application/json`.
 
-## Code of Conduct
+## Pruebas
+La colección de Postman y las capturas de cada respuesta están en `resources/docs/`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Uso de inteligencia artificial
+Se utilizó Claude (Anthropic) como asistente de apoyo para orientación, revisión y explicación del código. El código fue probado, ajustado y documentado por la autora.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Autora
+Ana Carla Martínez Caraballo. SENA, Centro Agropecuario Regional Cauca, ficha 3336049.
